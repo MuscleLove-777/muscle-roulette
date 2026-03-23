@@ -1,0 +1,450 @@
+/* ===== RESET & BASE ===== */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --bg-dark: #0a0a14;
+  --bg-card: #12121f;
+  --neon-pink: #ff2d7b;
+  --neon-cyan: #00e5ff;
+  --neon-gold: #ffd700;
+  --neon-purple: #b44dff;
+  --text-main: #f0f0f0;
+  --text-sub: #9a9ab0;
+  --radius: 12px;
+}
+
+body {
+  background: var(--bg-dark);
+  color: var(--text-main);
+  font-family: 'Segoe UI', 'Hiragino Sans', 'Meiryo', sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+#app {
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 20px 16px 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* ===== TYPOGRAPHY ===== */
+.en {
+  display: block;
+  font-size: 0.55em;
+  color: var(--text-sub);
+  font-weight: 400;
+  letter-spacing: 0.5px;
+}
+
+/* ===== HEADER ===== */
+header {
+  text-align: center;
+  margin-bottom: 12px;
+}
+
+header h1 {
+  font-size: 2rem;
+  background: linear-gradient(135deg, var(--neon-pink), var(--neon-cyan));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-shadow: none;
+  line-height: 1.3;
+}
+
+.subtitle {
+  font-size: 0.9rem;
+  color: var(--text-sub);
+  margin-top: 4px;
+}
+
+.subtitle .en {
+  font-size: 0.75rem;
+}
+
+/* ===== SPIN COUNTER ===== */
+.spin-counter {
+  background: var(--bg-card);
+  border: 1px solid rgba(255, 45, 123, 0.3);
+  border-radius: 20px;
+  padding: 6px 20px;
+  margin-bottom: 16px;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.spin-counter .en {
+  display: inline;
+  font-size: 0.7em;
+  margin-left: 4px;
+}
+
+#spin-count {
+  font-weight: 700;
+  font-size: 1.2rem;
+  color: var(--neon-cyan);
+  min-width: 24px;
+  text-align: center;
+}
+
+/* ===== ROULETTE AREA ===== */
+.roulette-area {
+  position: relative;
+  width: 340px;
+  height: 340px;
+  margin: 0 auto 20px;
+}
+
+#wheel-canvas {
+  width: 340px;
+  height: 340px;
+  border-radius: 50%;
+  box-shadow:
+    0 0 30px rgba(255, 45, 123, 0.3),
+    0 0 60px rgba(0, 229, 255, 0.15),
+    inset 0 0 20px rgba(0, 0, 0, 0.5);
+  transition: none;
+}
+
+.pointer-container {
+  position: absolute;
+  top: -18px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+}
+
+.pointer {
+  font-size: 2.2rem;
+  color: var(--neon-gold);
+  text-shadow: 0 0 12px var(--neon-gold), 0 2px 6px rgba(0,0,0,0.8);
+  filter: drop-shadow(0 0 8px var(--neon-gold));
+  animation: pointerPulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pointerPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.15); }
+}
+
+/* ===== SPIN BUTTON ===== */
+.spin-button {
+  background: linear-gradient(135deg, var(--neon-pink), #ff6b9d);
+  color: #fff;
+  border: none;
+  border-radius: 30px;
+  padding: 14px 48px;
+  font-size: 1.4rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 20px rgba(255, 45, 123, 0.4);
+  transition: all 0.2s;
+  margin-bottom: 20px;
+  letter-spacing: 1px;
+}
+
+.spin-button .en {
+  font-size: 0.5em;
+  color: rgba(255,255,255,0.8);
+}
+
+.spin-button:hover:not(:disabled) {
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 6px 28px rgba(255, 45, 123, 0.6);
+}
+
+.spin-button:active:not(:disabled) {
+  transform: translateY(0) scale(0.98);
+}
+
+.spin-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ===== RESULT PANEL ===== */
+.result-panel {
+  width: 100%;
+  background: var(--bg-card);
+  border: 1px solid rgba(255, 45, 123, 0.3);
+  border-radius: var(--radius);
+  overflow: hidden;
+  margin-bottom: 20px;
+  animation: resultIn 0.5s ease;
+}
+
+.result-panel.hidden {
+  display: none;
+}
+
+@keyframes resultIn {
+  from { opacity: 0; transform: translateY(20px) scale(0.95); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.result-inner {
+  padding: 20px;
+  text-align: center;
+  position: relative;
+}
+
+.rarity-badge {
+  display: inline-block;
+  padding: 4px 16px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+  letter-spacing: 1px;
+}
+
+.rarity-badge.common {
+  background: linear-gradient(135deg, #607d8b, #78909c);
+  color: #fff;
+}
+
+.rarity-badge.uncommon {
+  background: linear-gradient(135deg, #4caf50, #66bb6a);
+  color: #fff;
+}
+
+.rarity-badge.rare {
+  background: linear-gradient(135deg, #2196f3, #42a5f5);
+  color: #fff;
+}
+
+.rarity-badge.epic {
+  background: linear-gradient(135deg, #9c27b0, #ab47bc);
+  color: #fff;
+}
+
+.rarity-badge.legendary {
+  background: linear-gradient(135deg, var(--neon-gold), #ffab00);
+  color: #1a1a2e;
+  box-shadow: 0 0 16px rgba(255, 215, 0, 0.5);
+}
+
+.result-image-wrap {
+  width: 200px;
+  height: 200px;
+  margin: 0 auto 16px;
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 3px solid var(--neon-pink);
+  box-shadow: 0 0 20px rgba(255, 45, 123, 0.3);
+}
+
+.result-image-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.result-info h2 {
+  font-size: 1.2rem;
+  color: var(--neon-cyan);
+  margin-bottom: 10px;
+  line-height: 1.4;
+}
+
+.result-info h2 .en {
+  font-size: 0.65em;
+  color: var(--text-sub);
+}
+
+.fact-text {
+  font-size: 0.85rem;
+  color: var(--text-sub);
+  line-height: 1.5;
+  padding: 10px;
+  background: rgba(0, 229, 255, 0.05);
+  border-radius: 8px;
+  border-left: 3px solid var(--neon-cyan);
+  text-align: left;
+  margin-bottom: 16px;
+}
+
+.fact-text .en {
+  font-size: 0.85em;
+  margin-top: 4px;
+}
+
+/* ===== RESULT ACTIONS ===== */
+.result-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.share-button {
+  background: #000;
+  color: #fff;
+  border: 1px solid #333;
+  border-radius: 20px;
+  padding: 10px 24px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.share-button .en {
+  display: inline;
+  font-size: 0.75em;
+  margin-left: 4px;
+}
+
+.share-button:hover {
+  background: #1a1a2e;
+  border-color: var(--text-sub);
+}
+
+.spin-again-button {
+  background: linear-gradient(135deg, var(--neon-cyan), #00b8d4);
+  color: #0a0a14;
+  border: none;
+  border-radius: 20px;
+  padding: 10px 24px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.spin-again-button .en {
+  display: inline;
+  font-size: 0.75em;
+  margin-left: 4px;
+}
+
+.spin-again-button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 16px rgba(0, 229, 255, 0.4);
+}
+
+/* ===== HISTORY ===== */
+.history-section {
+  width: 100%;
+  margin-bottom: 24px;
+}
+
+.history-section.hidden {
+  display: none;
+}
+
+.history-section h3 {
+  font-size: 1rem;
+  margin-bottom: 10px;
+  color: var(--text-sub);
+}
+
+.history-section h3 .en {
+  display: inline;
+  font-size: 0.75em;
+  margin-left: 6px;
+}
+
+.history-list {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+
+.history-item {
+  flex-shrink: 0;
+  width: 60px;
+  height: 60px;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 2px solid rgba(255, 45, 123, 0.3);
+  opacity: 0.8;
+  transition: opacity 0.2s;
+}
+
+.history-item:first-child {
+  border-color: var(--neon-pink);
+  opacity: 1;
+}
+
+.history-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ===== FOOTER ===== */
+footer {
+  text-align: center;
+  margin-top: 20px;
+  width: 100%;
+}
+
+.patreon-link {
+  display: inline-block;
+  background: linear-gradient(135deg, #ff424d, #ff6b6b);
+  color: #fff;
+  text-decoration: none;
+  padding: 12px 28px;
+  border-radius: 30px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  box-shadow: 0 4px 16px rgba(255, 66, 77, 0.3);
+  transition: all 0.2s;
+  margin-bottom: 12px;
+}
+
+.patreon-link .en {
+  display: inline;
+  font-size: 0.65em;
+  margin-left: 6px;
+  color: rgba(255,255,255,0.8);
+}
+
+.patreon-link:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 24px rgba(255, 66, 77, 0.5);
+}
+
+.copyright {
+  font-size: 0.75rem;
+  color: var(--text-sub);
+  margin-top: 10px;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 420px) {
+  .roulette-area {
+    width: 280px;
+    height: 280px;
+  }
+
+  #wheel-canvas {
+    width: 280px;
+    height: 280px;
+  }
+
+  header h1 {
+    font-size: 1.6rem;
+  }
+
+  .spin-button {
+    padding: 12px 36px;
+    font-size: 1.2rem;
+  }
+
+  .result-image-wrap {
+    width: 160px;
+    height: 160px;
+  }
+}

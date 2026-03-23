@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>筋肉ルーレット / Muscle Roulette | MuscleLove</title>
+  <meta name="description" content="ルーレットを回して筋肉ガールとワークアウトチャレンジをゲット！Spin the roulette for a random muscle girl & workout challenge!">
+  <meta property="og:title" content="筋肉ルーレット / Muscle Roulette | MuscleLove">
+  <meta property="og:description" content="ルーレットを回して筋肉ガールとワークアウトチャレンジをゲット！">
+  <meta property="og:type" content="website">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <header>
+      <h1>💪 筋肉ルーレット<span class="en">Muscle Roulette</span></h1>
+      <p class="subtitle">ルーレットを回してチャレンジをゲット！<span class="en">Spin to get your workout challenge!</span></p>
+    </header>
+
+    <div class="spin-counter">
+      <span id="spin-count-label">スピン回数<span class="en">Spin #</span></span>
+      <span id="spin-count">0</span>
+    </div>
+
+    <div class="roulette-area">
+      <div class="pointer-container">
+        <div class="pointer">▼</div>
+      </div>
+      <canvas id="wheel-canvas" width="420" height="420"></canvas>
+    </div>
+
+    <button id="spin-btn" class="spin-button">
+      スピン！<span class="en">Spin!</span>
+    </button>
+
+    <div id="result-panel" class="result-panel hidden">
+      <div class="result-inner">
+        <div class="rarity-badge" id="rarity-badge"></div>
+        <div class="result-image-wrap">
+          <img id="result-image" src="" alt="Muscle Girl">
+        </div>
+        <div class="result-info">
+          <h2 id="challenge-text"></h2>
+          <p id="fact-text" class="fact-text"></p>
+        </div>
+        <div class="result-actions">
+          <button id="share-btn" class="share-button">
+            𝕏 シェア<span class="en">Share</span>
+          </button>
+          <button id="spin-again-btn" class="spin-again-button">
+            もう一回！<span class="en">Spin Again!</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div id="history-section" class="history-section hidden">
+      <h3>履歴<span class="en">History</span></h3>
+      <div id="history-list" class="history-list"></div>
+    </div>
+
+    <footer>
+      <a href="https://www.patreon.com/cw/MuscleLove" target="_blank" rel="noopener" class="patreon-link">
+        <span class="patreon-icon">🏋️</span> Patreonで限定コンテンツを見る<span class="en">Exclusive content on Patreon</span>
+      </a>
+      <p class="copyright">&copy; MuscleLove 2026</p>
+    </footer>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
